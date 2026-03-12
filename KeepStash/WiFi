@@ -1,0 +1,19 @@
+# Context - This is in case EERO pauses my Linux device and I need it back up upon update
+
+
+# Diagnose
+sudo nmcli device disconnect wlo1 && \
+sudo nmcli con delete "846 Avenue" 2>/dev/null && \
+sudo nmcli con add type wifi ifname wlo1 con-name "846 Avenue" ssid "846 Avenue" \
+wifi.bssid 30:29:2B:03:67:26 ipv4.method manual ipv4.addresses 192.168.7.50/24 \
+ipv4.gateway 192.168.7.1 ipv4.dns 8.8.8.8 wifi.cloned-mac 02:11:22:33:44:55 && \
+sudo nmcli dev wifi connect "846 Avenue" password "YOUR_WIFI_PASSWORD"
+
+# In case something shows up
+sudo systemctl restart NetworkManagery
+
+# How to check 
+ping 192.168.4.1
+
+# How to check
+nmcli -t -f active,ssid,bssid dev wifi | grep '^yes' && nmcli dev status | grep wlo1 && ping -c 4 8.8.8.8
